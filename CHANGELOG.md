@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- Don't provide version constraint in CMake `find_package` ([#682](https://github.com/stack-of-tasks/eigenpy/pull/682))
+
 ## [4.0.0] - 2026-11-25
 
 ### Changed

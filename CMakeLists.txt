@@ -46,13 +46,13 @@ endif()
 # ----------------------------------------------------
 # --- DEPENDENCIES -----------------------------------
 # ----------------------------------------------------
-jrl_find_package(Eigen3 CONFIG REQUIRED EXPECTED_TARGETS Eigen3::Eigen)
+jrl_find_package(Eigen3 CONFIG REQUIRED EXPECTED_TARGETS Eigen3::Eigen MINIMAL_VERSION 3.4.0)
 
-jrl_find_python(3.10 REQUIRED COMPONENTS Interpreter Development.Module NumPy EXPECTED_TARGETS Python::Module Python::NumPy)
-jrl_find_package(Boost CONFIG REQUIRED COMPONENTS python3 EXPECTED_TARGETS Boost::python)
+jrl_find_python(REQUIRED COMPONENTS Interpreter Development.Module NumPy EXPECTED_TARGETS Python::Module Python::NumPy MINIMAL_VERSION 3.10)
+jrl_find_package(Boost CONFIG REQUIRED COMPONENTS python3 EXPECTED_TARGETS Boost::python MINIMAL_VERSION 1.74)
 
 if(BUILD_WITH_CHOLMOD_SUPPORT)
-  jrl_find_package(CHOLMOD REQUIRED EXPECTED_TARGETS SuiteSparse::CHOLMOD)
+  jrl_find_package(CHOLMOD REQUIRED EXPECTED_TARGETS SuiteSparse::CHOLMOD MINIMAL_VERSION 5)
 endif()
 
 if(BUILD_WITH_ACCELERATE_SUPPORT AND APPLE)
@@ -64,6 +64,7 @@ if(BUILD_TESTING AND BUILD_TESTING_SCIPY)
 endif()
 
 if(BUILD_DOCUMENTATION)
+  # Doxygen_VERSION has been added in CMake 4.2, so we can't use MINIMAL_VERSION here
   jrl_find_package(Doxygen REQUIRED COMPONENTS dot)
 endif()
 
